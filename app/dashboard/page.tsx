@@ -1,200 +1,423 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { auth } from "../../lib/firebase";
+import { useRouter } from "next/navigation";
+import { getRulixStats } from "../rulix-stats";
 import "./dashboard.css";
 
-const menuItems = [
-{ icon: "⌂", label: "Bosh sahifa" },
-{ icon: "▣", label: "Mavzular" },
-{ icon: "🎟", label: "Biletlar" },
-{ icon: "☷", label: "Barcha testlar" },
-{ icon: "♡", label: "Xatolarim" },
-{ icon: "☆", label: "Saqlanganlar" },
-{ icon: "🚦", label: "Yo‘l belgilari" },
-{ icon: "▤", label: "Qoidalar" },
-{ icon: "＃", label: "Raqamli savollar" },
-{ icon: "🚘", label: "Avtodrom" },
-{ icon: "⌖", label: "Imtihon markazlari" },
-{ icon: "🏆", label: "Natijalar" },
+const menu = [
+{ icon: "⌂", title: "Bosh sahifa" },
+{ icon: "▤", title: "Darslik" },
+{ icon: "▷", title: "Test yechish" },
+{ icon: "▱", title: "Mavzular" },
+{ icon: "▦", title: "Barcha testlar" },
+{ icon: "⚠", title: "Yo‘l belgilari" },
+{ icon: "#", title: "Raqamli savollar" },
+{ icon: "▣", title: "Real imtihon" },
+{ icon: "♡", title: "Xatolarni tuzatish" },
+{ icon: "▣", title: "Biletlar" },
+{ icon: "☆", title: "Saralanganlar" },
+{ icon: "▥", title: "Statistika" },
+{ icon: "⚙", title: "Sozlamalar" },
 ];
 
 const cards = [
-{ icon: "🎓", title: "Darslik", desc: "Noldan imtihongacha", color: "blue" },
-{ icon: "▶", title: "Test yechish", desc: "Sizga mos savollar", color: "green" },
-{ icon: "⚔", title: "Real imtihon", desc: "Haqiqiy imtihon muhiti", color: "plain" },
-{ icon: "▣", title: "Mavzular", desc: "Barcha mavzular", color: "purple", badge: "86%" },
-{ icon: "🎟", title: "Biletlar", desc: "Imtihon biletlari", color: "orange", badge: "73%" },
-{ icon: "☷", title: "50/100 talik", desc: "Katta test to‘plamlari", color: "plain" },
-{ icon: "⚠", title: "Yo‘l belgilari", desc: "Belgilarni o‘rganish", color: "cyan" },
-{ icon: "＃", title: "Raqamli savollar", desc: "Masofa va o‘lchamlar", color: "purple" },
-{ icon: "ϟ", title: "Shpargalkalar", desc: "Qisqa eslatmalar", color: "red" },
-{ icon: "🚘", title: "Avtodrom", desc: "Amaliy mashg‘ulotlar", color: "cyan" },
-{ icon: "▤", title: "Qoidalar", desc: "Yo‘l harakati qoidalari", color: "green" },
-{ icon: "⌖", title: "Imtihon markazlari", desc: "Manzillar va ma’lumotlar", color: "red" },
+{ icon: "▱", title: "Mavzular", color: "purple", badge: "86%" },
+{ icon: "▦", title: "Barcha testlar", color: "blue" },
+{ icon: "⚠", title: "Yo‘l belgilari", color: "cyan" },
+{ icon: "▦", title: "50/100 talik", color: "blue" },
+{ icon: "#", title: "Raqamli savollar", color: "purple" },
+{ icon: "▣", title: "Real imtihon", color: "cyan" },
+{ icon: "♡", title: "Xatolarni tuzatish", color: "pink" },
+{ icon: "▣", title: "Biletlar", color: "orange", badge: "73%" },
+{ icon: "☆", title: "Saralanganlar", color: "yellow" },
+{ icon: "▢", title: "O‘xshash savollar", color: "purple" },
+{ icon: "▥", title: "Statistika", color: "blue" },
+{ icon: "⚙", title: "Sozlamalar", color: "silver" },
 ];
 
 export default function DashboardPage() {
 const [active, setActive] = useState("Bosh sahifa");
 const [search, setSearch] = useState("");
-const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const router = useRouter();
+const [userMenuOpen, setUserMenuOpen] = useState(false);
+const [userPhone, setUserPhone] = useState("");
+
+useEffect(() => {
+  const unsubscribe = onAuthStateChanged(auth, (user) => {
+    setUserPhone(user?.phoneNumber || "");
+  });
+
+  return () => unsubscribe();
+}, []);
+
+const handleLogout = async () => {
+  await signOut(auth);
+  router.replace("/login");
+};
+const [stats, setStats] = useState({
+correct: 0,
+wrong: 0,
+days: 1,
+});
+
+useEffect(() => {
+const updateStats = () => {
+setStats(getRulixStats());
+};
+
+updateStats();
+
+window.addEventListener("rulix-stats-updated", updateStats);
+window.addEventListener("storage", updateStats);
+
+return () => {
+  window.removeEventListener("rulix-stats-updated", updateStats);
+  window.removeEventListener("storage", updateStats);
+};
+}, []);
+
+const total = stats.correct + stats.wrong;
+
+const percentage =
+total === 0
+? 0
+: Math.round((stats.correct / total) * 100);
 
 const filteredCards = cards.filter((card) =>
-${card.title} ${card.desc}
-.toLocaleLowerCase("uz")
-.includes(search.toLocaleLowerCase("uz"))
+card.title.toLowerCase().includes(search.toLowerCase())
 );
-
-function selectPage(label: string) {
-setActive(label);
-setMobileMenuOpen(false);
-}
 
 return (
 <main className="rulix-app">
-<aside className={rulix-sidebar ${mobileMenuOpen ? "sidebar-open" : ""}}>
-<div className="rulix-brand">
-<div className="rulix-logo">R</div>
-<div className="rulix-brand-name">
-RULIX <span>PRO</span>
-</div>
-</div>
+  {/* CHAP MENYU - LOGO O'ZGARMAYDI */}
+  
+  <aside className="rulix-sidebar">
+    <div className="rulix-logo">
+      <img src="/logo.png" alt="RULIX PRO" />
+      <div>
+        RULIX
+        <span>PRO</span>
+      </div>
+    </div>
 
-    <div className="rulix-menu-caption">ASOSIY MENYU</div>
-
-    <nav className="rulix-nav">
-      {menuItems.map((item) => (
+    <nav className="rulix-navigation">
+      {menu.map((item) => (
         <button
-          key={item.label}
+          key={item.title}
           className={`rulix-nav-item ${
-            active === item.label ? "selected" : ""
+            active === item.title ? "active" : ""
           }`}
-          onClick={() => selectPage(item.label)}
+          onClick={() => {
+  if (item.title === "Statistika") {
+    router.push("/statistika");
+  } else {
+    setActive(item.title);
+  }
+}}
         >
-          <span className="rulix-nav-icon">{item.icon}</span>
-          <span>{item.label}</span>
+          <span>{item.icon}</span>
+          {item.title}
         </button>
       ))}
     </nav>
 
-    <div className="rulix-sidebar-bottom">
-      <strong>RULIX PRO</strong>
-      <p>
-        Bilimingizni sinang va imtihonga ishonch bilan tayyorlaning.
-      </p>
-    </div>
+    <button
+      className="rulix-support"
+      onClick={() => setActive("Qo‘llab-quvvatlash")}
+    >
+      ♧ Qo‘llab-quvvatlash
+    </button>
+
   </aside>
 
+  {/* ASOSIY QISM */}
+
   <section className="rulix-main">
-    <header className="rulix-header">
-      <div className="rulix-heading-wrap">
-        <button
-          className="rulix-mobile-toggle"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Menyuni ochish"
-        >
-          ☰
-        </button>
 
+    {/* GELIK VA NEON YO'LLI BANNER */}
+
+    <section className="rulix-hero">
+
+      <div className="rulix-hero-content">
+        <h1>{active}</h1>
+
+        <p>
+          Haydovchilik imtihoniga tayyorlanish platformasi
+        </p>
+      </div>
+
+      <div className="rulix-header-right">
+        <button className="rulix-notification">♧</button>
+
+<div className="rulix-user-wrapper">
+  <button
+    className="rulix-user"
+    onClick={() => setUserMenuOpen(!userMenuOpen)}
+  >
+    <div className="rulix-avatar">U</div>
+    <span>Foydalanuvchi</span>
+    <span>⌄</span>
+  </button>
+
+  {userMenuOpen && (
+    <div className="rulix-user-menu">
+
+      <div className="user-menu-top">
+        <div className="user-menu-avatar">U</div>
         <div>
-          <h1>{active}</h1>
-          <p>
-            Haydovchilik imtihoniga tayyorlanish platformasi
-          </p>
-        </div>
+          <strong>Foydalanuvchi</strong>
+          <span>RULIX PRO a’zosi</span>
+              </div>
+  </div>
+
+      <div className="user-premium">
+        <span>✦ PRO PREMIUM</span>
+        <h3>Imtihondan birinchi urinishda o‘ting</h3>
+        <p>PRO imkoniyatlarini oching</p>
       </div>
 
-      <div className="rulix-header-actions">
-        <input
-          className="rulix-search"
-          type="search"
-          placeholder="Bo‘lim qidirish..."
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
+      <div className="user-menu-info">
+  <small>Telefon raqami</small>
+  <strong>{userPhone || "Raqam topilmadi"}</strong>
+</div>
 
-        <div className="rulix-user">
-          <div className="rulix-avatar">U</div>
-          <span>Foydalanuvchi</span>
+      <button className="user-menu-item"
+        onClick={() => {
+          router.push("/profil");
+          setUserMenuOpen(false);
+        }}>
+        ♙ <span>Profil</span>
+      </button>
+
+      <button className="user-menu-item"
+        onClick={() => {
+          setActive("Sozlamalar");
+          setUserMenuOpen(false);
+        }}>
+        ⚙ <span>Sozlamalar</span>
+      </button>
+
+      <button className="user-menu-item"
+        onClick={() => {
+          setActive("Faol qurilmalar");
+          setUserMenuOpen(false);
+        }}>
+        ▣ <span>Faol qurilmalar</span>
+     </button>
+
+     <button
+  className="user-menu-item"
+  onClick={() => {
+    setActive("Texnik yordam");
+    setUserMenuOpen(false);
+  }}
+>
+  ⓘ <span>Texnik yordam</span>
+</button>
+
+      <button className="user-menu-logout" onClick={handleLogout}>
+        ⇥ <span>Chiqish</span>
+               </button>
         </div>
-      </div>
-    </header>
+      )}
+    </div>
+     </div>
+     </section>
+    {/* O'QISH JARAYONI */}
 
     <section className="rulix-progress">
-      <div className="rulix-progress-top">
-        <div>
-          <span className="rulix-eyebrow">O‘QISH JARAYONI</span>
-          <strong className="rulix-progress-number">76%</strong>
-        </div>
-  <span className="rulix-streak">
-          ⚡ 12 kunlik faollik
-        </span>
+
+      <div
+        className="rulix-progress-circle"
+        style={{
+          background: `conic-gradient(#b52cff ${percentage}%, #263b80 ${percentage}%)`,
+        }}
+      >
+        <div>{percentage}%</div>
       </div>
 
-      <div className="rulix-progress-track">
-        <div className="rulix-progress-fill" />
+      <div className="rulix-progress-info">
+
+        <span>O‘QISH JARAYONI</span>
+
+        <h2>{percentage}%</h2>
+
+        <div className="rulix-progress-track">
+          <div
+            className="rulix-progress-fill"
+style={{ width: `${percentage}%` }}
+          />
+        </div>
+
       </div>
+
+      <div className="rulix-progress-message">
+
+        <strong>
+          {total === 0
+            ? "Siz hali test yechishni boshlamadingiz."
+            : "Ajoyib! O‘qishni davom ettiring."}
+        </strong>
+
+        <p>
+          Darslikni o‘qing yoki test yechib,
+          tayyorgarlikni boshlang!
+        </p>
+
+        <div className="rulix-progress-stats">
+          <span>⚡ {stats.days} kun</span>
+          <span>✓ {stats.correct} to‘g‘ri</span>
+          <span>✕ {stats.wrong} xato</span>
+        </div>
+
+      </div>
+
     </section>
 
-    <div className="rulix-shortcuts">
+    {/* DARSLIK VA TEST YECHISH */}
+
+    <section className="rulix-featured">
+
       <button
-        className="rulix-shortcut"
-        onClick={() => selectPage("Barcha testlar")}
+        className="rulix-feature-card lesson-card"
+        onClick={() => setActive("Darslik")}
       >
-        <span className="shortcut-icon">☷</span>
-        <span>
-          <strong>Barcha testlar</strong>
-          <small>Test savollarini ishlash</small>
-        </span>
+        <span className="feature-icon">▤</span>
+
+        <div>
+          <h2>Darslik</h2>
+          <p>Nazariy ma’lumotlar va qoidalar</p>
+        </div>
+
+        <span className="feature-arrow">→</span>
       </button>
 
       <button
-        className="rulix-shortcut"
-        onClick={() => selectPage("Xatolarim")}
+        className="rulix-feature-card test-card"
+        onClick={() => setActive("Test yechish")}
       >
-        <span className="shortcut-icon pink">♡</span>
-        <span>
-          <strong>Xatolarni tuzatish</strong>
-          <small>Noto‘g‘ri javoblarni qayta ko‘rish</small>
-        </span>
-      </button>
-    </div>
+        <span className="feature-icon">▷</span>
 
+        <div>
+          <h2>Test yechish</h2>
+          <p>Bilimingizni sinab ko‘ring</p>
+        </div>
+
+        <span className="feature-arrow">→</span>
+      </button>
+
+    </section>
+    
+{active === "Statistika" && (
+  <section className="rulix-sections">
     <div className="rulix-section-heading">
-      <h2>O‘quv bo‘limlari</h2>
-      <span>{filteredCards.length} ta bo‘lim</span>
+      <div>
+        <span>RULIX PRO NATIJALARI</span>
+        <h2>Mening statistikalarim</h2>
+      </div>
     </div>
 
-    <section className="rulix-card-grid">
-      {filteredCards.map((card) => (
-        <button
-          className={`rulix-card card-${card.color}`}
-          key={card.title}
-          onClick={() => selectPage(card.title)}
-        >
-          <span className="rulix-card-icon">{card.icon}</span>
+    <div className="rulix-card-grid">
+      <div className="rulix-card card-blue">
+        <strong>{stats.correct}</strong>
+        <p>To‘g‘ri javoblar</p>
+      </div>
 
-          <span className="rulix-card-copy">
+      <div className="rulix-card card-purple">
+        <strong>{stats.wrong}</strong>
+        <p>Xato javoblar</p>
+      </div>
+
+      <div className="rulix-card card-cyan">
+        <strong>{total}</strong>
+        <p>Yechilgan savollar</p>
+      </div>
+
+      <div className="rulix-card card-pink">
+        <strong>{percentage}%</strong>
+        <p>To‘g‘ri javob foizi</p>
+      </div>
+
+      <div className="rulix-card card-blue">
+        <strong>{stats.days}</strong>
+        <p>O‘qish kunlari</p>
+      </div>
+    </div>
+  </section>
+)}
+    {/* BARCHA BO'LIMLAR */}
+
+    <section className="rulix-sections">
+
+      <div className="rulix-section-heading">
+
+        <div>
+          <span>PLATFORMANING IMKONIYATLARI</span>
+          <h2>Barcha bo‘limlar</h2>
+        </div>
+
+        <input
+          type="search"
+          className="rulix-search"
+          placeholder="Bo‘lim qidirish..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
+      </div>
+
+      <div className="rulix-card-grid">
+
+        {filteredCards.map((card) => (
+          <button
+            key={card.title}
+            className={`rulix-card card-${card.color}`}
+           onClick={() => {
+  if (card.title === "Mavzular") {
+    router.push("/mavzular");
+  } else if (card.title === "Saralanganlar") {
+    router.push("/saralanganlar");
+  } else if (card.title === "Statistika") {
+    router.push("/statistika");
+  } else {
+    setActive(card.title);
+  }
+}}
+  >
+    <span className="rulix-card-icon">
+              {card.icon}
+            </span>
+
             <strong>{card.title}</strong>
-            <small>{card.desc}</small>
-          </span>
 
-          {card.badge && (
-            <span className="rulix-card-badge">{card.badge}</span>
-          )}
-        </button>
-      ))}
+            {card.badge && (
+              <span className="rulix-card-badge">
+                {card.badge}
+              </span>
+            )}
 
-      {filteredCards.length === 0 && (
-        <p className="rulix-empty">
-          Bu nomdagi bo‘lim topilmadi.
-        </p>
-      )}
+            <span className="rulix-card-arrow">→</span>
+          </button>
+        ))}
+
+        {filteredCards.length === 0 && (
+          <p className="rulix-empty">
+            Bo‘lim topilmadi.
+          </p>
+        )}
+
+      </div>
+
     </section>
 
     <footer className="rulix-footer">
       © 2026 RULIX PRO. Barcha huquqlar himoyalangan.
     </footer>
+
   </section>
 </main>
 );
-}      
+}

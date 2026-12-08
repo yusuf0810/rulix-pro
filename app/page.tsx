@@ -1,205 +1,433 @@
 "use client";
-
-import { useState } from "react";
-import { useRouter } from "next/navigation";
-
 export default function Home() {
-const router = useRouter();
-const [showModal, setShowModal] = useState(false);
-const [mode, setMode] = useState("login");
-const [phone, setPhone] = useState("");
-const [code, setCode] = useState("");
-const [message, setMessage] = useState("");
-
-const openModal = (newMode: string) => {
-setMode(newMode);
-setShowModal(true);
-setMessage("");
-};
-
-const handleSendCode = () => {
-if (!phone || phone.length < 9) {
-setMessage("Telefon raqamni to‘g‘ri kiriting");
-return;
-}
-const generatedCode = Math.floor(1000 + Math.random() * 9000).toString();
-localStorage.setItem("tempCode", generatedCode);
-setMessage("Kod yuborildi: " + generatedCode);
-setMode("code");
-};
-
-const handleVerifyCode = () => {
-const savedCode = localStorage.getItem("tempCode");
-if (code === savedCode) {
-setMessage("Muvaffaqiyatli!");
-setTimeout(() => {
-setShowModal(false);
-router.push("/dashboard");
-}, 800);
-} else {
-setMessage("Kod noto‘g‘ri");
-}
-};
+const features = [
+{
+icon: "🎓",
+title: "Real imtihon savollari",
+desc: "Amaldagi imtihon savollari bilan mashq qiling.",
+color: "cyan",
+},
+{
+icon: "🎯",
+title: "Xatolarni tahlil qilish",
+desc: "Xatolaringizni aniqlang va bilimlaringizni mustahkamlang.",
+color: "purple",
+},
+{
+icon: "💻",
+title: "Har qanday qurilmada",
+desc: "Telefon, planshet yoki kompyuterda o‘rganing.",
+color: "blue",
+},
+];
 
 return (
-<div
-className="min-h-screen text-white"
-style={{
-backgroundImage: "linear-gradient(rgba(15, 23, 42, 0.65), rgba(15, 23, 42, 0.75)), url('/bg.jpg')",
-backgroundSize: "cover",
-backgroundPosition: "center",
-backgroundAttachment: "fixed",
-}}
->
-{/* Navbar */}
-<div className="bg-black/40 backdrop-blur-md border-b border-white/10 sticky top-0 z-50">
-<div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-<div className="flex items-center gap-3 font-bold text-xl">
-<img src="/logo.png" alt="RULIX PRO" className="h-9" />
-RULIX PRO
-</div>
-<div className="flex items-center gap-6 text-sm">
-<span>Imkoniyatlar</span>
-<span>Tariflar</span>
-<span>FAQ</span>
-<button onClick={() => openModal("login")} className="text-sm">Kirish</button>
-<button onClick={() => openModal("register")} className="bg-blue-600 px-5 py-2 rounded-lg">
-Boshlash
-</button>
-</div>
-</div>
-</div>
+<main className="rulix-home">
 
-  {/* Hero */}
-  <div className="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center">
-    <div>
-      <div className="inline-block bg-blue-600/80 text-xs px-3 py-1 rounded-full mb-6">
-        YHQ TESTLARIGA ZAMONAVIY TAYYORGARLIK
-      </div>
-      <h1 className="text-6xl font-bold mb-6 leading-tight">RULIX PRO</h1>
-      <p className="text-lg text-gray-200 mb-8">
-        Haydovchilik imtihoniga real testlar, biletlar va xato savollar tahlili orqali ishonchli tayyorlaning.
+  {/* ASOSIY BANNER */}
+  {/* ASOSIY BANNER */}
+<section className="hero">
+  <img
+    src="/rulix-banner.jpg"
+    alt="RULIX PRO"
+    className="hero-image"
+  />
+
+  <a
+    href="/dashboard"
+    className="hero-cta-link"
+    aria-label="Platformaga o'tish"
+  />
+</section>
+
+  {/* NIMA UCHUN RULIX PRO */}
+  <section className="why-section">
+
+    <div className="section-heading">
+      <span className="section-label">
+        ✦ BIZNING IMKONIYATLAR
+      </span>
+
+      <h2>
+        Nima uchun <span>RULIX PRO?</span>
+      </h2>
+
+      <p>
+        Haydovchilik guvohnomasini olish uchun
+        eng qulay va zamonaviy platforma.
       </p>
-      <div className="flex gap-4">
-        <button onClick={() => openModal("register")} className="bg-blue-600 px-6 py-3 rounded-xl font-medium">
-          Test boshlash →
-        </button>
-        <button className="bg-black/40 border border-white/20 px-6 py-3 rounded-xl">
-          Tariflarni ko‘rish
-        </button>
-      </div>
     </div>
 
-    {/* Emblema kartochka */}
-    <div className="bg-[#1E293B]/90 backdrop-blur-xl rounded-3xl p-8 w-full max-w-sm ml-auto border border-white/10 text-center">
-      <img src="/logo.png" alt="RULIX PRO" className="h-40 mx-auto mb-6" />
-      <div className="text-2xl font-bold mb-3 leading-tight">
-        Biz bilan 0 dan professional darajasigacha erishing
-      </div>
-      <div className="space-y-3 text-sm text-left mt-8">
-        <div className="flex justify-between bg-black/30 rounded-xl p-3">
-          <span>✅ Yo‘l belgilari</span>
-          <span className="text-green-400 text-xs">Tayyor</span>
-        </div>
-        <div className="flex justify-between bg-black/30 rounded-xl p-3">
-          <span>📊 Xato savollar</span>
-          <span className="text-blue-400 text-xs">Qayta ishlash</span>
-        </div>
-        <div className="flex justify-between bg-black/30 rounded-xl p-3">
-          <span>🔖 Saqlangan savollar</span>
-          <span className="text-gray-400 text-xs">Qayta ko‘rish</span>
-        </div>
-      </div>
-      <button onClick={() => openModal("register")} className="mt-8 w-full bg-white text-black font-medium py-3 rounded-xl">
-        Platformaga o‘tish →
-      </button>
-    </div>
-  </div>
+    <div className="feature-grid">
+      {features.map((item, index) => (
+        <div
+          className={`feature-card ${item.color}`}
+          key={index}
+        >
+          <div className="feature-icon">
+            {item.icon}
+          </div>
 
-  {/* Katta statistika */}
-  <div className="bg-black/40 backdrop-blur-md py-16">
-    <div className="max-w-5xl mx-auto px-6">
-      <div className="grid grid-cols-3 gap-6 text-center">
-        <div className="bg-white/5 rounded-3xl p-8 border border-white/10">
-          <div className="text-5xl font-bold mb-2">1200+</div>
-          <div className="text-gray-300">Savollar</div>
-        </div>
-        <div className="bg-white/5 rounded-3xl p-8 border border-white/10">
-          <div className="text-5xl font-bold mb-2">3</div>
-          <div className="text-gray-300">Til</div>
-        </div>
-        <div className="bg-white/5 rounded-3xl p-8 border border-white/10">
-          <div className="text-5xl font-bold mb-2">24/7</div>
-          <div className="text-gray-300">Onlayn</div>
-        </div>
-      </div>
-    </div>
-  </div>
+          <h3>{item.title}</h3>
 
-  {/* Nima uchun */}
-  <div className="bg-black/50 backdrop-blur-md py-20">
-    <div className="max-w-6xl mx-auto px-6 text-center">
-      <h2 className="text-4xl font-bold mb-4">Nima uchun RULIX PRO?</h2>
-      <p className="text-gray-300 mb-12 max-w-2xl mx-auto">
-        Haydovchilik guvohnomasini olish uchun eng qulay va zamonaviy platforma.
+          <p>{item.desc}</p>
+
+          <div className="feature-line" />
+        </div>
+      ))}
+    </div>
+
+  </section>
+
+  {/* TEST BOSHLASH */}
+  <section className="start-section">
+
+    <div className="start-content">
+
+      <span className="section-label">
+        ✦ KELAJAGINGIZNI BUGUN BOSHLANG
+      </span>
+
+      <h2>
+        Bugundan test ishlashni
+        <span> boshlang!</span>
+      </h2>
+
+      <p>
+        Bilimingizni sinab ko‘ring va imtihonga
+        ishonch bilan tayyorlaning.
       </p>
-      <div className="grid md:grid-cols-3 gap-6 text-left">
-        <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
-          <h3 className="font-semibold text-lg mb-2">Real imtihon savollari</h3>
-          <p className="text-sm text-gray-400">Aynan imtihonda chiqadigan savollar bilan mashq qiling.</p>
-        </div>
-        <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
-          <h3 className="font-semibold text-lg mb-2">Xatolarni tahlil qilish</h3>
-          <p className="text-sm text-gray-400">Qayerda xato qilayotganingizni bilib, mustahkamlang.</p>
-        </div>
-        <div className="bg-white/5 rounded-2xl p-6 border border-white/10">
-          <h3 className="font-semibold text-lg mb-2">Har qanday qurilmada</h3>
-          <p className="text-sm text-gray-400">Telefon, planshet yoki kompyuterdan o‘rganing.</p>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  {/* Eng pastki */}
-  <div className="bg-[#0F172A] py-20 text-center">
-    <h2 className="text-4xl font-bold mb-4">Bugundan test ishlashni boshlang</h2>
-    <p className="text-gray-300 mb-8">Prava olish yo‘lingizni bugunoq osonlashtiring.</p>
-    <button onClick={() => openModal("register")} className="bg-blue-600 px-10 py-4 rounded-xl text-lg font-medium">
-      Hozir boshlash
-    </button>
-  </div>
+      <a href="/dashboard" className="start-button">
+        ▶ Hozir boshlash
+        <span> →</span>
+      </a>
 
-  {/* Modal */}
-  {showModal && (
-    <div className="fixed inset-0 bg-black/70 flex items-center justify-center z-50 p-4">
-      <div className="bg-white text-gray-900 rounded-2xl w-full max-w-md p-8 relative">
-        <button onClick={() => setShowModal(false)} className="absolute top-4 right-4 text-2xl text-gray-400">×</button>
-        <h2 className="text-2xl font-bold text-center mb-6">
-          {mode === "code" ? "Kodni kiriting" : mode === "login" ? "Tizimga kirish" : "Ro‘yxatdan o‘tish"}
-        </h2>
-        {message && <div className="text-center text-blue-600 mb-4 text-sm">{message}</div>}
-        {mode !== "code" ? (
-          <div>
-            <label className="block text-sm mb-1">Telefon raqam</label>
-            <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+998" className="w-full border rounded-lg px-4 py-3 mb-4" />
-            <button onClick={handleSendCode} className="w-full bg-blue-600 text-white py-3 rounded-lg">Davom etish</button>
-            <div className="text-center mt-4 text-sm">
-              {mode === "login" ? (
-                <span onClick={() => setMode("register")} className="text-blue-600 cursor-pointer">Ro‘yxatdan o‘tish</span>
-              ) : (
-                <span onClick={() => setMode("login")} className="text-blue-600 cursor-pointer">Kirish</span>
-              )}
-            </div>
-          </div>
-        ) : (
-          <div>
-            <input type="text" value={code} onChange={(e) => setCode(e.target.value)} placeholder="4 xonali kod" className="w-full border rounded-lg px-4 py-3 text-center mb-4" />
-            <button onClick={handleVerifyCode} className="w-full bg-blue-600 text-white py-3 rounded-lg">Tasdiqlash</button>
-          </div>
-        )}
-      </div>
     </div>
-  )}
-</div>
+
+    <div className="start-decoration">
+      🚘
+    </div>
+
+  </section>
+
+  {/* FOOTER */}
+  <footer className="rulix-footer">
+    <div className="footer-logo">
+      RULIX<span>PRO</span>
+    </div>
+
+    <p>
+      © 2026 RULIX PRO. Barcha huquqlar himoyalangan.
+    </p>
+  </footer>
+
+  <style jsx>{`
+    .rulix-home {
+      width: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+      color: white;
+      background: #070313;
+      font-family: Arial, sans-serif;
+    }
+
+    .hero {
+      width: 100%;
+      overflow: hidden;
+      background: #070313;
+    }
+      .hero-link {
+  display: block;
+  width: 100%;
+  cursor: pointer;
+}
+
+.hero-link:hover .hero-image {
+  filter: brightness(1.08);
+}s
+
+    .hero-image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .why-section {
+      position: relative;
+      padding: 85px 6%;
+      background:
+        radial-gradient(
+          ellipse at 50% 0%,
+          rgba(100, 0, 255, 0.19),
+          transparent 65%
+        ),
+        #09051a;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-label {
+      display: inline-block;
+      color: #00e5ff;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h2,
+    .start-content h2 {
+      font-size: clamp(27px, 4vw, 43px);
+      font-weight: 900;
+      margin: 0;
+      color: white;
+    }
+
+    .section-heading h2 span,
+    .start-content h2 span {
+      color: #00d9ff;
+      text-shadow: 0 0 20px #00cfff77;
+    }
+
+    .section-heading > p {
+      color: #aeb6d3;
+      margin-top: 16px;
+      font-size: 16px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 25px;
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .feature-card {
+      position: relative;
+      min-height: 225px;
+      padding: 30px;
+      border-radius: 20px;
+      background: linear-gradient(
+        145deg,
+        rgba(29, 24, 62, 0.95),
+        rgba(12, 12, 35, 0.95)
+      );
+      border: 1px solid rgba(0, 211, 255, 0.35);
+      box-shadow: 0 8px 35px rgba(0, 0, 0, 0.3);
+      transition: 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+[06.12.2026 15:58] kh.yusuf: border-color: #00e5ff;
+      box-shadow: 0 0 30px rgba(0, 210, 255, 0.2);
+    }
+
+    .feature-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: rgba(0, 207, 255, 0.12);
+      font-size: 30px;
+      margin-bottom: 24px;
+    }
+
+    .feature-card h3 {
+      color: white;
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 13px;
+    }
+
+    .feature-card p {
+      color: #aeb6d3;
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .feature-line {
+      width: 55px;
+      height: 3px;
+      margin-top: 20px;
+      border-radius: 10px;
+      background: #00dfff;
+      box-shadow: 0 0 12px #00dfff;
+    }
+
+    .purple .feature-icon {
+      background: rgba(180, 50, 255, 0.15);
+    }
+
+    .purple .feature-line {
+      background: #bd4cff;
+      box-shadow: 0 0 12px #bd4cff;
+    }
+
+    .blue .feature-icon {
+      background: rgba(40, 100, 255, 0.17);
+    }
+
+    .blue .feature-line {
+      background: #5685ff;
+      box-shadow: 0 0 12px #5685ff;
+    }
+
+    .start-section {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      margin: 20px 5% 70px;
+      padding: 65px 7%;
+      overflow: hidden;
+      border: 1px solid rgba(0, 218, 255, 0.5);
+      border-radius: 25px;
+      background:
+        radial-gradient(
+          circle at 90% 50%,
+          rgba(130, 0, 255, 0.3),
+          transparent 40%
+        ),
+        linear-gradient(120deg, #11103a, #101b45, #190b39);
+      box-shadow:
+        0 0 30px rgba(0, 150, 255, 0.13),
+        inset 0 0 25px rgba(130, 0, 255, 0.08);
+    }
+
+    .start-content {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+    }
+
+    .start-content h2 {
+      line-height: 1.3;
+    }
+
+    .start-content > p {
+      color: #bac4e5;
+      margin-top: 18px;
+      line-height: 1.7;
+    }
+
+    .start-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      padding: 17px 32px;
+      border-radius: 12px;
+      color: white;
+      text-decoration: none;
+      font-weight: 800;
+      background: linear-gradient(100deg, #8b24ff, #007bff);
+      box-shadow: 0 0 25px rgba(0, 130, 255, 0.4);
+      transition: 0.3s;
+    }
+
+    .start-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 35px rgba(0, 200, 255, 0.5);
+    }
+
+    .start-decoration {
+      font-size: clamp(70px, 12vw, 140px);
+      filter: drop-shadow(0 0 25px #00cfff);
+      opacity: 0.9;
+    }
+
+    .rulix-footer {
+      padding: 30px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(0, 210, 255, 0.2);
+      background: #06020f;
+    }
+
+    .footer-logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .footer-logo span {
+      color: #00dfff;
+    }
+
+    .rulix-footer p {
+      color: #77829f;
+      font-size: 13px;
+    }
+
+    @media (max-width: 768px) {
+      .why-section {
+        padding: 55px 18px;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .feature-card {
+        min-height: auto;
+      }
+
+      .start-section {
+        margin: 15px 15px 45px;
+        padding: 40px 25px;
+      }
+
+      .start-decoration {
+        display: none;
+      }
+    }
+  /* EKRANNI TO‘LIQ EGALLASH */
+.rulix-home {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.hero {
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  padding: 0;
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  object-fit: cover;
+}
+  .hero {
+  position: relative;
+}
+  .hero-cta-link {
+  position: absolute;
+  left: 42%;
+  top: 59%;
+  width: 36%;
+  height: 12%;
+  display: block;
+  cursor: pointer;
+  z-index: 10;
+}
+
+  `}</style>
+  
+</main>
 );
 }

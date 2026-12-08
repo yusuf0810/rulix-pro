@@ -1,0 +1,1270 @@
+/* ===== RULIX PRO DASHBOARD ===== */
+* {
+box-sizing: border-box;
+}
+.rulix-app {
+min-height: 100vh;
+display: flex;
+background:
+radial-gradient(circle at 75% 0%, #351078 0%, transparent 35%),
+linear-gradient(135deg, #080d30, #10194d 55%, #080c2a);
+color: #fff;
+font-family: Arial, sans-serif;
+}
+/* SIDEBAR */
+.rulix-sidebar {
+width: 270px;
+min-width: 270px;
+min-height: 100vh;
+background: rgba(5, 12, 45, 0.96);
+border-right: 1px solid rgba(75, 150, 255, 0.22);
+padding: 25px 18px;
+display: flex;
+flex-direction: column;
+position: sticky;
+top: 0;
+height: 100vh;
+}
+.rulix-logo {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 0 15px 30px;
+font-size: 25px;
+font-weight: 900;
+font-style: italic;
+}
+.rulix-logo img {
+width: 55px;
+height: 55px;
+object-fit: contain;
+}
+.rulix-logo span {
+display: block;
+color: #00d9ff;
+}
+.rulix-navigation {
+display: flex;
+flex-direction: column;
+gap: 7px;
+}
+.rulix-nav-item {
+width: 100%;
+display: flex;
+align-items: center;
+gap: 15px;
+padding: 13px 15px;
+color: #d7e4ff;
+background: transparent;
+border: 1px solid transparent;
+border-radius: 13px;
+font-size: 15px;
+font-weight: 600;
+text-align: left;
+cursor: pointer;
+transition: 0.25s;
+}
+.rulix-nav-item span {
+width: 25px;
+text-align: center;
+font-size: 21px;
+}
+.rulix-nav-item:hover,
+.rulix-nav-item.active {
+color: white;
+background: linear-gradient(90deg, #7217db, #173fd4);
+border-color: #c33dff;
+box-shadow: 0 0 16px rgba(168, 40, 255, 0.55);
+}
+.rulix-support {
+margin-top: auto;
+padding: 15px 10px;
+border: 1px solid #8c31ff;
+border-radius: 13px;
+color: white;
+background: linear-gradient(90deg, #143edb, #7816d9);
+font-weight: bold;
+cursor: pointer;
+}
+/* MAIN */
+.rulix-main {
+flex: 1;
+min-width: 0;
+padding: 25px 35px;
+}
+/* HEADER */
+.rulix-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 20px;
+margin-bottom: 25px;
+}
+.rulix-header h1 {
+font-size: 32px;
+font-weight: 900;
+margin: 0 0 7px;
+}
+.rulix-header p {
+color: #aebfe8;
+margin: 0;
+font-size: 14px;
+}
+.rulix-header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  position: relative;
+  z-index: 30;
+}
+.rulix-notification {
+width: 45px;
+height: 45px;
+border-radius: 50%;
+border: 1px solid #6534c9;
+background: #151c54;
+color: white;
+font-size: 22px;
+cursor: pointer;
+}
+.rulix-user {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 8px 15px;
+border-radius: 30px;
+background: #19245f;
+border: 1px solid #4239a3;
+font-size: 14px;
+}
+.rulix-avatar {
+width: 35px;
+height: 35px;
+border-radius: 50%;
+display: grid;
+place-items: center;
+background: linear-gradient(135deg, #00bfff, #7535ff);
+font-weight: bold;
+}
+/* HERO */
+.rulix-hero {
+ position: relative;
+  z-index: 20;
+  min-height: 220px;
+border-radius: 22px;
+overflow: visible;
+display: flex;
+align-items: center;
+padding: 35px;
+margin-bottom: 22px;
+border: 1px solid #772dff;
+background:
+linear-gradient(90deg, rgba(8, 12, 49, 0.96), rgba(8, 12, 49, 0.35)),
+url("/rulix-banner.jpg") center 45% / cover no-repeat;
+box-shadow: 0 0 25px rgba(108, 35, 255, 0.25);
+}
+.rulix-hero-content {
+max-width: 580px;
+}
+.rulix-hero-label {
+color: #00e5ff;
+font-size: 12px;
+font-weight: bold;
+letter-spacing: 2px;
+}
+.rulix-hero h2 {
+font-size: clamp(24px, 3vw, 38px);
+line-height: 1.2;
+margin: 12px 0;
+font-weight: 900;
+}
+.rulix-hero h2 span {
+color: #00d9ff;
+}
+.rulix-hero p {
+color: #d5ddff;
+font-size: 15px;
+}
+/* PROGRESS */
+.rulix-progress {
+display: flex;
+align-items: center;
+gap: 25px;
+padding: 22px 28px;
+border: 1px solid #a22cff;
+border-radius: 20px;
+background: linear-gradient(110deg, #171b60, #111c55, #24105c);
+box-shadow: 0 0 20px rgba(135, 38, 255, 0.25);
+margin-bottom: 22px;
+}
+.rulix-progress-circle {
+width: 95px;
+height: 95px;
+min-width: 95px;
+border-radius: 50%;
+display: grid;
+place-items: center;
+}
+.rulix-progress-circle div {
+width: 76px;
+height: 76px;
+border-radius: 50%;
+display: grid;
+place-items: center;
+background: #101746;
+font-size: 23px;
+font-weight: 900;
+}
+.rulix-progress-info {
+width: 180px;
+}
+.rulix-progress-info > span {
+color: #a9c4ff;
+font-size: 12px;
+font-weight: bold;
+}
+.rulix-progress-info h2 {
+font-size: 35px;
+margin: 5px 0;
+}
+.rulix-progress-track {
+height: 6px;
+border-radius: 10px;
+background: #303c78;
+overflow: hidden;
+}
+.rulix-progress-fill {
+height: 100%;
+background: linear-gradient(90deg, #b62cff, #00dfff);
+border-radius: 10px;
+}
+.rulix-progress-message {
+flex: 1;
+padding-left: 25px;
+border-left: 1px solid #6476c2;
+}
+.rulix-progress-message strong {
+font-size: 16px;
+}
+.rulix-progress-message p {
+color: #bdcaff;
+font-size: 13px;
+line-height: 1.6;
+}
+.rulix-progress-stats {
+display: flex;
+flex-direction: column;
+gap: 9px;
+color: #d9e6ff;
+font-size: 12px;
+white-space: nowrap;
+}
+/* FEATURE CARDS */
+.rulix-featured {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 20px;
+margin-bottom: 28px;
+}
+.rulix-feature-card {
+min-height: 125px;
+padding: 22px;
+border-radius: 20px;
+display: flex;
+align-items: center;
+gap: 20px;
+color: white;
+text-align: left;
+cursor: pointer;
+transition: 0.25s;
+}
+.rulix-feature-card:hover,
+.rulix-card:hover {
+transform: translateY(-4px);
+filter: brightness(1.18);
+}
+.lesson-card {
+background: linear-gradient(110deg, #087dff, #071c91);
+border: 2px solid #00dfff;
+box-shadow: 0 0 18px rgba(0, 211, 255, 0.35);
+}
+.test-card {
+background: linear-gradient(110deg, #00c86a, #006b44);
+border: 2px solid #00ff9d;
+box-shadow: 0 0 18px rgba(0, 255, 140, 0.3);
+}
+.feature-icon {
+width: 65px;
+height: 65px;
+min-width: 65px;
+border-radius: 17px;
+display: grid;
+place-items: center;
+font-size: 32px;
+background: rgba(255, 255, 255, 0.17);
+}
+.rulix-feature-card h2 {
+font-size: 26px;
+margin: 0 0 6px;
+}
+.rulix-feature-card p {
+font-size: 14px;
+margin: 0;
+color: #e3edff;
+}
+.feature-arrow {
+margin-left: auto;
+font-size: 32px;
+}
+/* ALL SECTIONS */
+.rulix-section-heading {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 20px;
+margin-bottom: 17px;
+}
+.rulix-section-heading > div > span {
+color: #00d9ff;
+font-size: 11px;
+font-weight: bold;
+letter-spacing: 2px;
+}
+.rulix-section-heading h2 {
+font-size: 23px;
+margin: 7px 0;
+}
+.rulix-search {
+width: 220px;
+padding: 12px 16px;
+outline: none;
+border-radius: 12px;
+border: 1px solid #4659a7;
+background: #131d50;
+color: white;
+}
+.rulix-search:focus {
+border-color: #00dfff;
+box-shadow: 0 0 10px rgba(0, 220, 255, 0.25);
+}
+.rulix-card-grid {
+display: grid;
+grid-template-columns: repeat(4, minmax(0, 1fr));
+gap: 15px;
+}
+.rulix-card {
+min-height: 94px;
+position: relative;
+display: flex;
+align-items: center;
+gap: 14px;
+padding: 15px;
+border-radius: 18px;
+background: linear-gradient(135deg, #18265f, #101744);
+border: 1px solid #6932c8;
+color: white;
+text-align: left;
+cursor: pointer;
+transition: 0.25s;
+}
+.rulix-card strong {
+font-size: 14px;
+}
+.rulix-card-icon {
+width: 48px;
+height: 48px;
+min-width: 48px;
+display: grid;
+place-items: center;
+border-radius: 14px;
+font-size: 25px;
+font-weight: bold;
+background: linear-gradient(135deg, #922dff, #4910c9);
+box-shadow: 0 0 13px rgba(157, 42, 255, 0.35);
+}
+.card-blue .rulix-card-icon {
+background: linear-gradient(135deg, #008bff, #1744d9);
+}
+.card-cyan .rulix-card-icon {
+background: linear-gradient(135deg, #00d5d5, #007eae);
+}
+.card-pink .rulix-card-icon {
+background: linear-gradient(135deg, #ed26e5, #9200be);
+}
+.card-orange .rulix-card-icon {
+background: linear-gradient(135deg, #ffae35, #ff5c16);
+}
+.card-yellow .rulix-card-icon {
+background: linear-gradient(135deg, #ffd94c, #bd8500);
+color: #fff;
+}
+.card-silver .rulix-card-icon {
+background: linear-gradient(135deg, #8cabea, #5269a6);
+}
+.rulix-card-badge {
+position: absolute;
+right: 12px;
+top: 10px;
+font-size: 10px;
+padding: 4px 7px;
+background: #8a27ed;
+border-radius: 20px;
+}
+.rulix-card-arrow {
+margin-left: auto;
+color: #91dfff;
+font-size: 18px;
+}
+.rulix-empty {
+color: #aebfe8;
+}
+.rulix-footer {
+margin-top: 35px;
+padding: 20px 0;
+border-top: 1px solid rgba(100, 130, 255, 0.2);
+color: #8095ce;
+text-align: center;
+font-size: 12px;
+}
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+.rulix-sidebar {
+width: 220px;
+min-width: 220px;
+}
+.rulix-main {
+padding: 22px;
+}
+.rulix-card-grid {
+grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.rulix-progress {
+flex-wrap: wrap;
+}
+}
+@media (max-width: 750px) {
+.rulix-app {
+flex-direction: column;
+}
+.rulix-sidebar {
+position: relative;
+width: 100%;
+min-width: 0;
+height: auto;
+min-height: 0;
+padding: 12px;
+}
+rulix-logo {
+
+    padding: 5px 10px 15px;
+
+  }
+
+  .rulix-navigation {
+
+    flex-direction: row;
+
+    overflow-x: auto;
+
+  }
+
+  .rulix-nav-item {
+
+    min-width: max-content;
+
+  }
+
+  .rulix-support {
+
+    margin-top: 12px;
+
+  }
+
+  .rulix-main {
+
+    padding: 16px;
+
+  }
+
+  .rulix-header {
+
+    flex-wrap: wrap;
+
+  }
+
+  .rulix-hero {
+
+    min-height: 200px;
+
+    padding: 22px;
+
+  }
+
+  .rulix-progress {
+
+    gap: 15px;
+
+    padding: 18px;
+
+  }
+
+  .rulix-progress-message {
+
+    flex-basis: 100%;
+
+    border-left: none;
+
+    padding-left: 0;
+
+  }
+
+  .rulix-featured {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .rulix-card-grid {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  }
+
+  .rulix-section-heading {
+
+    flex-wrap: wrap;
+
+  }
+
+  .rulix-search {
+
+    width: 100%;
+
+  }
+
+}
+
+@media (max-width: 420px) {
+
+  .rulix-card-grid {
+
+    grid-template-columns: 1fr;
+
+  }
+
+  .rulix-progress-stats {
+
+    flex-direction: row;
+
+    flex-wrap: wrap;
+
+  }
+
+}
+/* ===== RULIX PRO FINAL DESIGN ===== */
+
+.rulix-app {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 75% 5%, #351078 0%, transparent 35%),
+    linear-gradient(135deg, #080d30, #10194d 55%, #080c2a);
+}
+
+.rulix-sidebar {
+  width: 270px;
+  min-width: 270px;
+  padding: 24px 18px;
+  z-index: 10;
+}
+
+.rulix-main {
+  flex: 1;
+  width: calc(100% - 270px);
+  min-width: 0;
+  padding: 24px 30px;
+}
+
+/* HERO BANNER */
+
+.rulix-hero {
+  width: 100%;
+  min-height: 210px;
+  padding: 30px;
+  border: 1px solid #a32dff;
+  border-radius: 20px;
+  background:
+    linear-gradient(90deg, rgba(8, 12, 49, .94), rgba(8, 12, 49, .15)),
+    url("/rulix-banner.jpg") center / cover no-repeat;
+  box-shadow: 0 0 22px rgba(160, 40, 255, .3);
+}
+
+.rulix-hero h2 {
+  font-size: clamp(25px, 2.5vw, 38px);
+}
+
+/* PROGRESS PANEL */
+
+.rulix-progress {
+  display: grid;
+  grid-template-columns: 120px 190px minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  min-height: 135px;
+  padding: 20px 28px;
+  border: 2px solid #a52cff;
+  border-radius: 20px;
+  background: linear-gradient(110deg, #171b60, #10194c, #24105c);
+  box-shadow: 0 0 20px rgba(165, 44, 255, .25);
+}
+
+.rulix-progress-circle {
+  width: 105px;
+  height: 105px;
+}
+
+.rulix-progress-info {
+  width: auto;
+}
+
+.rulix-progress-info h2 {
+  font-size: 36px;
+  margin: 5px 0;
+}
+
+.rulix-progress-message {
+  min-height: 85px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: 28px;
+}
+
+.rulix-progress-message strong {
+  font-size: 17px;
+}
+
+.rulix-progress-message p {
+  margin: 7px 0 0;
+}
+
+/* FEATURED CARDS */
+
+.rulix-featured {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 22px 0 28px;
+}
+
+.rulix-feature-card {
+  width: 100%;
+  min-height: 120px;
+  padding: 22px 25px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  color: white;
+  transition: .25s ease;
+}
+
+.rulix-feature-card:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.15);
+}
+
+.featured-lesson {
+  background: linear-gradient(110deg, #078dff, #1024b8);
+  border: 2px solid #00dcff;
+  box-shadow: 0 0 20px rgba(0, 210, 255, .4);
+}
+
+.featured-test {
+  background: linear-gradient(110deg, #00df75, #007b4b);
+  border: 2px solid #00ff9d;
+  box-shadow: 0 0 20px rgba(0, 255, 140, .35);
+}
+
+.rulix-feature-content {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rulix-feature-content strong {
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.rulix-feature-content span {
+  font-size: 14px;
+  color: #e4f5ff;
+}
+
+.rulix-feature-icon {
+  width: 58px;
+  height: 58px;
+  min-width: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .2);
+  font-size: 27px;
+}
+
+/* SECTION GRID */
+
+.rulix-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rulix-card {
+  min-height: 88px;
+  padding: 13px 15px;
+  border: 1px solid #7735d9;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #18276c, #101744);
+  box-shadow: 0 0 12px rgba(110, 40, 255, .15);
+}
+
+.rulix-card:hover {
+  border-color: #00dfff;
+  box-shadow: 0 0 20px rgba(0, 210, 255, .3);
+}
+
+.rulix-card-title {
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.rulix-card-icon {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+}
+
+/* FOOTER */
+
+.rulix-footer {
+  margin-top: 30px;
+  padding: 18px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .rulix-sidebar {
+    width: 220px;
+    min-width: 220px;
+  }
+
+  .rulix-main {
+    width: calc(100% - 220px);
+    padding: 20px;
+  }
+
+  .rulix-progress {
+    grid-template-columns: 100px 150px minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .rulix-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 750px) {
+  .rulix-app {
+    flex-direction: column;
+  }
+
+  .rulix-sidebar {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    position: relative;
+  }
+
+  .rulix-main {
+    width: 100%;
+    padding: 15px;
+  }
+
+  .rulix-progress {
+    grid-template-columns: 90px 1fr;
+  }
+
+  .rulix-progress-message {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid #6476c2;
+    padding: 15px 0 0;
+  }
+
+  .rulix-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .rulix-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .rulix-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rulix-feature-content strong {
+    font-size: 22px;
+  }
+}
+/* ===== RULIX PRO YANGI BOSH SAHIFA ===== */
+
+.rulix-main {
+  padding: 20px 30px;
+}
+
+/* GELIK BANNER */
+
+.rulix-hero {
+  min-height: 190px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 35px 15px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 12, 49, 0.95) 0%,
+      rgba(8, 12, 49, 0.55) 45%,
+      rgba(8, 12, 49, 0.05) 100%
+    ),
+    url("/rulix-banner.jpg") center 45% / cover no-repeat;
+}
+
+.rulix-hero-content h1 {
+  color: white;
+  font-size: 38px;
+  font-weight: 900;
+  margin: 15px 0 5px;
+}
+
+.rulix-hero-content p {
+  color: #e0e8ff;
+  font-size: 16px;
+}
+
+.rulix-header-right {
+  flex-shrink: 0;
+}
+
+/* STATISTIKA RAMKASI */
+
+.rulix-progress {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  min-height: 140px;
+  padding: 20px 35px;
+
+  border: 2px solid #a72aff;
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      110deg,
+      #19175b,
+      #111b58 55%,
+      #25105c
+    );
+
+  box-shadow:
+    0 0 15px rgba(164, 35, 255, 0.35);
+
+  margin-bottom: 22px;
+}
+
+.rulix-progress-circle {
+  width: 105px;
+  height: 105px;
+  min-width: 105px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.rulix-progress-circle div {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #111747;
+  color: white;
+  font-size: 25px;
+  font-weight: 900;
+}
+
+.rulix-progress-info {
+  width: 195px;
+  flex-shrink: 0;
+}
+
+.rulix-progress-info > span {
+  color: #e3eaff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.rulix-progress-info h2 {
+  color: white;
+  font-size: 45px;
+  margin: 3px 0;
+}
+
+.rulix-progress-message {
+  flex: 1;
+  min-width: 0;
+  padding-left: 35px;
+  border-left: 2px solid #6574c0;
+}
+
+.rulix-progress-message strong {
+  color: white;
+  font-size: 18px;
+}
+
+.rulix-progress-message p {
+  color: #d4dfff;
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+.rulix-progress-stats {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 12px;
+}
+
+/* DARSLIK VA TEST */
+
+.rulix-featured {
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.rulix-feature-card {
+  min-height: 120px;
+  border-radius: 20px;
+  padding: 22px;
+}
+
+.lesson-card {
+  background: linear-gradient(110deg, #087dff, #071c91);
+  border: 2px solid #00dfff;
+  box-shadow: 0 0 18px rgba(0, 211, 255, 0.4);
+}
+
+.test-card {
+  background: linear-gradient(110deg, #00c86a, #006b44);
+  border: 2px solid #00ff9d;
+  box-shadow: 0 0 18px rgba(0, 255, 140, 0.3);
+}
+
+.rulix-feature-card h2 {
+  font-size: 27px;
+  color: white;
+}
+
+.rulix-feature-card p {
+  font-size: 15px;
+}
+
+/* 4 USTUNLI BO'LIMLAR */
+
+.rulix-card-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rulix-card {
+  min-height: 90px;
+  border-radius: 17px;
+  border: 1px solid #7632db;
+  background: linear-gradient(135deg, #19245f, #111744);
+}
+
+/* MOBIL MOSLASHUV */
+
+@media (max-width: 1100px) {
+  .rulix-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rulix-progress {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 750px) {
+  .rulix-main {
+    padding: 15px;
+  }
+
+  .rulix-hero {
+    min-height: 180px;
+    padding: 20px;
+    flex-wrap: wrap;
+  }
+
+  .rulix-hero-content h1 {
+    font-size: 28px;
+  }
+
+  .rulix-progress {
+    gap: 15px;
+    padding: 18px;
+  }
+
+  .rulix-progress-info {
+    width: auto;
+    flex: 1;
+  }
+
+  .rulix-progress-message {
+    flex-basis: 100%;
+    padding: 15px 0 0;
+    border-left: 0;
+    border-top: 1px solid #6476c2;
+  }
+
+  .rulix-featured {
+    grid-template-columns: 1fr;
+  }
+
+  .rulix-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .rulix-card-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.rulix-user-wrapper {
+  position: relative;
+}
+
+.rulix-user {
+  cursor: pointer;
+  border: 1px solid #168cff;
+  color: white;
+  background: rgba(5, 20, 55, 0.8);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 12px;
+}
+
+.rulix-user-menu {
+  position: absolute;
+  top: 58px;
+  right: 0;
+  width: 320px;
+  max-height: 75vh;
+  overflow-y: auto;
+  padding: 20px;
+  z-index: 9999;
+  background: linear-gradient(145deg, #081b43, #10104b);
+  border: 1px solid #246dff;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px #0009, 0 0 25px #176bff44;
+  color: white;
+}
+
+.rulix-user-menu h3 {
+  margin-bottom: 15px;
+}
+
+.rulix-user-menu p {
+  color: #9bb8df;
+  margin-bottom: 5px;
+}
+
+.rulix-user-menu strong {
+  display: block;
+  margin-bottom: 15px;
+}
+
+.rulix-user-menu button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 9px;
+  background: #e83d68;
+  color: white;
+  cursor: pointer;
+}
+
+.rulix-user-wrapper {
+  position: relative;
+}
+
+.rulix-user-menu {
+  position: absolute;
+  top: 58px;
+  right: 0;
+  width: 320px;
+  padding: 20px;
+  z-index: 9999;
+  background: linear-gradient(145deg, #081b43, #10104b);
+  border: 1px solid #246dff;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px #0009, 0 0 25px #176bff44;
+  color: white;
+}
+
+.user-menu-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.user-menu-avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #633bff, #087bff);
+  font-size: 23px;
+  font-weight: 900;
+}
+
+.user-menu-top strong,
+.user-menu-top span {
+  display: block;
+}
+
+.user-menu-top span {
+  color: #69d5ff;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.user-premium {
+  padding: 16px;
+  margin-bottom: 15px;
+  border: 1px solid #a34aff;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #25105e, #111d55);
+}
+
+.user-premium span {
+  color: #e5baff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.user-premium h3 {
+  font-size: 15px;
+  margin: 10px 0;
+}
+
+.user-premium p {
+  color: #aabce8;
+  font-size: 12px;
+}
+
+.user-menu-info {
+  padding: 12px 5px;
+  border-bottom: 1px solid #29436d;
+  margin-bottom: 8px;
+}
+
+.user-menu-info small,
+.user-menu-info strong {
+  display: block;
+}
+
+.user-menu-info small {
+  color: #91add8;
+  margin-bottom: 5px;
+}
+
+.user-menu-item,
+.user-menu-logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 10px;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  text-align: left;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.user-menu-item:hover {
+  background: #173b78;
+  color: #65d9ff;
+}
+
+.user-menu-logout {
+  margin-top: 10px;
+  border-top: 1px solid #29436d;
+  border-radius: 0;
+  color: #ff6686;
+}
+
+.user-menu-logout:hover {
+  background: #421d40;
+}
+/* Profil menyusi tugmalari */
+.rulix-user-menu .user-menu-item {
+  background: transparent !important;
+  color: #ffffff !important;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.rulix-user-menu .user-menu-item:hover {
+  background: #123d80 !important;
+  border-color: #168cff;
+  color: #65d9ff !important;
+}
+
+/* Chiqish tugmasi */
+.rulix-user-menu .user-menu-logout {
+  background: #172b55 !important;
+  color: #ff718f !important;
+  border: 1px solid #58345e;
+  border-radius: 10px;
+}
+
+.rulix-user-menu .user-menu-logout:hover {
+  background: #3a204c !important;
+}

@@ -1,0 +1,123 @@
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(135deg, #061638, #092c70, #080d2c);
+  color: white;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 38px 30px;
+  border: 1px solid #168cff;
+  border-radius: 22px;
+  background: rgba(5, 20, 55, 0.95);
+  box-shadow: 0 0 30px #087bff55;
+  text-align: center;
+}
+
+.login-card h1 {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.login-card h1 span {
+  color: #00c8ff;
+}
+
+.login-card p {
+  color: #a9c9ee;
+  margin-bottom: 35px;
+}
+
+.login-card h2 {
+  margin-bottom: 25px;
+}
+
+.login-card label {
+  display: block;
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.phone-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #168cff;
+  border-radius: 12px;
+  background: #071b42;
+}
+
+.phone-input span {
+  color: #00d5ff;
+  font-weight: bold;
+}
+
+.phone-input input {
+  width: 100%;
+  border: none;
+  outline: none;
+  color: white;
+  background: transparent;
+  font-size: 17px;
+}
+
+.login-card button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  background: linear-gradient(90deg, #087bff, #00c8ff);
+  cursor: pointer;
+}
+
+.login-card button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.login-card small {
+  display: block;
+  margin-top: 30px;
+  color: #829bbd;
+}
+
+.login-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.login-tabs button {
+  flex: 1;
+  margin-top: 0;
+  padding: 12px 8px;
+  background: #102b60;
+  border: 1px solid #168cff;
+  color: #a9c9ee;
+  font-size: 14px;
+}
+
+.login-tabs button.active {
+  color: white;
+  background: linear-gradient(90deg, #087bff, #7535ff);
+}
+
+.login-card label {
+  margin-top: 16px;
+}
+
+.login-card .phone-input {
+  margin-bottom: 12px;
+}
